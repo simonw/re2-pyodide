@@ -2,7 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/re2-pyodide.svg)](https://pypi.org/project/re2-pyodide/)
 [![Changelog](https://img.shields.io/github/v/release/simonw/re2-pyodide?include_prereleases&label=changelog)](https://github.com/simonw/re2-pyodide/releases)
-[![Tests](https://github.com/simonw/re2-pyodide/actions/workflows/test.yml/badge.svg)](https://github.com/simonw/re2-pyodide/actions/workflows/test.yml)
+[![Tests](https://github.com/simonw/re2-pyodide/actions/workflows/publish.yml/badge.svg)](https://github.com/simonw/re2-pyodide/actions/workflows/publish.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/simonw/re2-pyodide/blob/main/LICENSE)
 
 [Google RE2](https://github.com/google/re2) and the [google-re2](https://pypi.org/project/google-re2/) Python bindings compiled to WebAssembly for [Pyodide](https://pyodide.org/). The wheel bundles RE2 and Abseil and uses the original Python API.
