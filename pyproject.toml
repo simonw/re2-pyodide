@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "re2-pyodide"
+version = "1.1.20261208"
+description = "Google's RE2 regular expression engine and Python bindings for Pyodide"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+license = "BSD-3-Clause AND Apache-2.0"
+license-files = ["licenses/*.txt"]
+keywords = ["pyodide", "webassembly", "re2", "regex"]
+classifiers = [
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: C++",
+    "Topic :: Text Processing",
+]
+
+[project.urls]
+Homepage = "https://github.com/simonw/re2-pyodide"
+Changelog = "https://github.com/simonw/re2-pyodide/releases"
+Issues = "https://github.com/simonw/re2-pyodide/issues"
+"Upstream RE2" = "https://github.com/google/re2"
+"Python bindings" = "https://pypi.org/project/google-re2/"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.hooks.custom]

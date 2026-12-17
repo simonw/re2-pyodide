@@ -1,0 +1,7 @@
+/build/
+/dist/
+/node_modules/
+/.venv/
+/.emsdk/
+__pycache__/
+.DS_Store

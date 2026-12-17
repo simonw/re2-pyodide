@@ -1,0 +1,68 @@
+name: Build, test and publish
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.14"
+      - uses: emscripten-core/setup-emsdk@4528d102f7230f0e7b276855c01ea1159be0e984 # v16
+        with:
+          version: "5.0.3"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Build the WebAssembly wheel
+        run: uv build --wheel
+      - name: Check release tag against the wheel version
+        if: github.event_name == 'release'
+        run: |
+          wheel=(dist/*.whl)
+          version=${wheel[0]#dist/re2_pyodide-}
+          version=${version%%-*}
+          if [[ "${GITHUB_REF_NAME#v}" != "$version" ]]; then
+            echo "::error::The release tag must be $version or v$version"
+            exit 1
+          fi
+      - name: Check the PyPI metadata
+        run: uv run --no-project --with twine twine check --strict dist/*.whl
+      - name: Install and test the wheel in Pyodide
+        run: |
+          npm ci --ignore-scripts
+          npm test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheel
+          path: dist/*.whl
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.event_name == 'release' && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/re2-pyodide/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wheel
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

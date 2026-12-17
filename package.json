@@ -1,0 +1,10 @@
+{
+  "name": "re2-pyodide",
+  "private": true,
+  "scripts": {
+    "test": "node tests/verify.mjs dist/*.whl"
+  },
+  "devDependencies": {
+    "pyodide": "314.0.8"
+  }
+}
